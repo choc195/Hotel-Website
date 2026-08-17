@@ -5,26 +5,29 @@ import {
   HiViewGrid, HiCalendar, HiChat, HiDocumentText, HiLogout,
   HiMenu, HiX, HiUserCircle, HiPhotograph, HiClipboardList, HiCash,
   HiUsers, HiCube, HiChartBar, HiAdjustments, HiOfficeBuilding,
-  HiTruck, HiStar
+  HiHome, HiUserGroup, HiStar
 } from 'react-icons/hi';
 
 const navItems = [
   { label: 'Dashboard', path: '/admin', icon: HiViewGrid },
-  { label: 'Bookings', path: '/admin/bookings', icon: HiClipboardList },
-  { label: 'Customers', path: '/admin/customers', icon: HiUsers },
-  { label: 'Drivers', path: '/admin/drivers', icon: HiUserCircle },
-  { label: 'Vehicles', path: '/admin/vehicles', icon: HiTruck },
-  { label: 'Fleet', path: '/admin/fleet', icon: HiCube },
+  { label: 'Reservations', path: '/admin/reservations', icon: HiCalendar },
+  { label: 'Rooms', path: '/admin/rooms', icon: HiHome },
+  { label: 'Room Categories', path: '/admin/room-categories', icon: HiCube },
+  { label: 'Guests', path: '/admin/guests', icon: HiUsers },
+  { label: 'Restaurant Orders', path: '/admin/restaurant-orders', icon: HiClipboardList },
+  { label: 'Menu', path: '/admin/menu', icon: HiDocumentText },
+  { label: 'Tables', path: '/admin/tables', icon: HiOfficeBuilding },
   { label: 'Payments', path: '/admin/payments', icon: HiCash },
-  { label: 'Services', path: '/admin/services', icon: HiCalendar },
+  { label: 'Invoices', path: '/admin/invoices', icon: HiDocumentText },
+  { label: 'Housekeeping', path: '/admin/housekeeping', icon: HiAdjustments },
+  { label: 'Staff', path: '/admin/staff', icon: HiUserGroup },
   { label: 'Gallery', path: '/admin/gallery', icon: HiPhotograph },
   { label: 'Testimonials', path: '/admin/testimonials', icon: HiStar },
   { label: 'Reports', path: '/admin/reports', icon: HiChartBar },
-  { label: 'Offices', path: '/admin/offices', icon: HiOfficeBuilding },
   { label: 'Settings', path: '/admin/settings', icon: HiAdjustments },
 ];
 
-const user = { name: 'Admin', role: 'owner', email: 'admin@yourcabco.com' };
+const user = { name: 'Admin', role: 'owner', email: 'admin@palminn.com' };
 
 export default function AdminLayout() {
   const { pathname } = useLocation();
@@ -43,10 +46,10 @@ export default function AdminLayout() {
         <div className="p-4 border-b border-gray-100 flex items-center justify-between">
           <Link to="/admin" className="flex items-center gap-3 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-gold to-amber-500 flex items-center justify-center shadow-lg flex-shrink-0">
-              <span className="text-white font-heading font-bold text-sm">YC</span>
+              <span className="text-white font-heading font-bold text-sm">PI</span>
             </div>
             <div className={`transition-opacity ${sidebarOpen ? 'opacity-100' : 'md:opacity-0'}`}>
-              <p className="font-heading font-bold text-olive text-sm leading-tight">Your Cab</p>
+              <p className="font-heading font-bold text-olive text-sm leading-tight">Palm Inn</p>
               <p className="text-[10px] text-gray-400 tracking-wider uppercase">Admin Panel</p>
             </div>
           </Link>

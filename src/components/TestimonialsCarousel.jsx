@@ -113,7 +113,7 @@ export default function TestimonialsCarousel() {
     return (
       <div className="text-center py-20 text-gray-400">
         <HiEmojiHappy className="mx-auto text-4xl mb-4" />
-        <p>No testimonials yet. Be the first to share your ride experience!</p>
+        <p>No testimonials yet. Be the first to share your experience!</p>
       </div>
     );
   }
@@ -139,14 +139,14 @@ export default function TestimonialsCarousel() {
 
           <h2 className="font-heading text-4xl md:text-5xl font-bold text-olive mb-4 dark:text-cream">
             <span className="bg-gradient-to-r from-olive to-gold bg-clip-text text-transparent">
-              What Our Riders Say
+              What Our Guests Say
             </span>
           </h2>
 
           <div className="h-1 bg-gradient-to-r from-gold to-amber-400 rounded-full mx-auto mb-4 w-20" />
 
           <p className="text-gray-500 text-lg dark:text-gray-400">
-            Real reviews from real passengers
+            Real reviews from our valued guests
           </p>
         </div>
 

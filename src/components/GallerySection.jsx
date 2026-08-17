@@ -18,9 +18,9 @@ export default function GallerySection() {
           className="text-center mb-16"
         >
           <span className="text-gold font-semibold text-sm tracking-[0.2em] uppercase">Gallery</span>
-          <h2 className="section-title dark:text-white">Our Fleet in Action</h2>
+          <h2 className="section-title dark:text-white">Our Hotel & Restaurant</h2>
           <div className="w-20 h-1 bg-gold rounded-full mx-auto mb-4" />
-          <p className="section-subtitle dark:text-gray-400">A glimpse into the vehicles and experiences that await you</p>
+          <p className="section-subtitle dark:text-gray-400">A glimpse into the spaces and experiences that await you</p>
         </motion.div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

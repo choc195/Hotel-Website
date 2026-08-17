@@ -15,44 +15,44 @@ import {
 
 const usps = [
   { 
-    title: 'Verified Drivers', 
+    title: 'Comfortable Rooms', 
     icon: HiStar, 
-    desc: 'All our drivers are background-verified, trained and professionally licensed',
+    desc: 'Elegantly furnished rooms with modern amenities for a relaxing stay',
     color: 'from-amber-400 to-orange-500',
     bgColor: 'bg-amber-50',
     iconColor: 'text-amber-500',
-    stat: '100%',
-    statLabel: 'Verified'
+    stat: '50+',
+    statLabel: 'Rooms'
   },
   { 
-    title: 'Clean & Comfortable', 
+    title: 'Exceptional Hospitality', 
     icon: HiSun, 
-    desc: 'Well-maintained, sanitized vehicles for a pleasant journey every time',
+    desc: 'Warm and professional staff dedicated to making your stay memorable',
     color: 'from-sky-400 to-blue-500',
     bgColor: 'bg-sky-50',
     iconColor: 'text-sky-500',
-    stat: '50+',
-    statLabel: 'Cabs Available'
+    stat: '4.9',
+    statLabel: 'Rating'
   },
   { 
-    title: 'Transparent Pricing', 
+    title: 'Delicious Food', 
     icon: HiGlobeAlt, 
-    desc: 'No hidden charges. Know your fare before you ride with upfront pricing',
+    desc: 'Authentic Indian and international cuisines prepared by expert chefs',
     color: 'from-emerald-400 to-teal-500',
     bgColor: 'bg-emerald-50',
     iconColor: 'text-emerald-500',
-    stat: '0%',
-    statLabel: 'Hidden Fees'
+    stat: '100+',
+    statLabel: 'Dishes'
   },
   { 
-    title: 'Always Available', 
+    title: 'Clean & Hygienic', 
     icon: HiHeart, 
-    desc: '24/7 customer support and round-the-clock booking via app, phone or website',
+    desc: 'Impeccable cleanliness standards maintained throughout the property',
     color: 'from-rose-400 to-pink-500',
     bgColor: 'bg-rose-50',
     iconColor: 'text-rose-500',
-    stat: '24/7',
-    statLabel: 'Support'
+    stat: '100%',
+    statLabel: 'Hygiene'
   },
 ];
 
@@ -209,7 +209,7 @@ export default function USP() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="text-gray-500 text-lg max-w-2xl mx-auto"
           >
-            We make every journey safe, comfortable and affordable with our professional cab services
+            We provide exceptional hospitality with comfortable rooms, delicious food and warm service for every guest
           </motion.p>
         </motion.div>
 
@@ -365,9 +365,9 @@ export default function USP() {
           className="mt-16 flex flex-wrap items-center justify-center gap-8 md:gap-12"
         >
           {[
-            { icon: HiShieldCheck, label: 'Safe & Secure', color: 'text-emerald-500' },
-            { icon: HiClock, label: 'On-Time Pickup', color: 'text-blue-500' },
-            { icon: HiUserGroup, label: 'Expert Drivers', color: 'text-purple-500' },
+            { icon: HiShieldCheck, label: 'Safe & Hygienic', color: 'text-emerald-500' },
+            { icon: HiClock, label: '24/7 Assistance', color: 'text-blue-500' },
+            { icon: HiUserGroup, label: 'Family Friendly', color: 'text-purple-500' },
           ].map((item, i) => (
             <motion.div
               key={i}

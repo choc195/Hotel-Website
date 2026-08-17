@@ -48,7 +48,7 @@ export default function Home() {
         className="fixed bottom-10 right-6 z-40 bg-gold text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:bg-gold-dark transition-all hover:scale-105 flex items-center gap-2"
       >
         <HiCalendar className="text-lg" />
-        Book a Ride
+        Book a Stay
       </button>
       <BookingModal isOpen={bookingOpen} onClose={() => setBookingOpen(false)} defaultRoom={selectedRoomId} />
     </>

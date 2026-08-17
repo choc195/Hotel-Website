@@ -1,16 +1,16 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { HiWifi, HiSun, HiHome, HiGlobe, HiEmojiHappy, HiClipboard, HiStar, HiHeart } from 'react-icons/hi';
+import { HiHome, HiGlobe, HiClipboard, HiSun, HiStar, HiHeart, HiEmojiHappy, HiWifi } from 'react-icons/hi';
 
 const amenities = [
-  { icon: HiHome, title: 'Local Cab', desc: 'Affordable city rides at your fingertips' },
-  { icon: HiGlobe, title: 'Airport Transfer', desc: 'On-time pickup and drop to airports' },
-  { icon: HiClipboard, title: 'Outstation Cab', desc: 'Long-distance intercity travel made easy' },
-  { icon: HiSun, title: 'One-Way Trip', desc: 'Pay only for a single direction ride' },
-  { icon: HiStar, title: 'Round Trip', desc: 'Round-trip bookings with flexible return' },
-  { icon: HiHeart, title: 'Corporate Travel', desc: 'Dedicated cabs for business professionals' },
-  { icon: HiEmojiHappy, title: 'Airport Pickup', desc: 'Hassle-free airport arrival transfers' },
-  { icon: HiWifi, title: '24/7 Booking', desc: 'Book anytime via phone, app or website' },
+  { icon: HiHome, title: 'Comfortable Rooms', desc: 'Elegant rooms designed for a relaxing stay' },
+  { icon: HiGlobe, title: 'Fine Dining', desc: 'Authentic Indian and international cuisine' },
+  { icon: HiClipboard, title: 'Banquet & Events', desc: 'Beautiful venues for weddings and celebrations' },
+  { icon: HiSun, title: 'Room Service', desc: 'In-room dining and guest assistance 24/7' },
+  { icon: HiStar, title: 'Family Dining', desc: 'Restaurant experience for families and groups' },
+  { icon: HiHeart, title: 'Travel Assistance', desc: 'Local transportation help for hotel guests' },
+  { icon: HiEmojiHappy, title: 'Event Planning', desc: 'Professional coordination for special events' },
+  { icon: HiWifi, title: '24/7 Guest Support', desc: 'Front desk and assistance around the clock' },
 ];
 
 export default function AmenitiesSection() {
@@ -27,10 +27,10 @@ export default function AmenitiesSection() {
           className="text-center mb-16"
         >
           <span className="text-gold font-semibold text-sm tracking-[0.2em] uppercase">Our Services</span>
-          <h2 className="section-title">Ride With Confidence</h2>
+          <h2 className="section-title">Experience Excellence</h2>
           <div className="w-20 h-1 bg-gold rounded-full mx-auto mb-4" />
           <p className="section-subtitle">
-            Comprehensive cab services designed for your comfort, safety and convenience
+            Premium hospitality services designed for your comfort, dining and convenience
           </p>
         </motion.div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">

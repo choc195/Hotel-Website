@@ -24,7 +24,7 @@ export default function Contact() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-center text-gray-500 dark:text-gray-400 mb-12"
         >
-          We're here to help with all your travel needs
+          We're here to assist with reservations, events and guest enquiries
         </motion.p>
         <div className="grid md:grid-cols-2 gap-12 items-start">
           <motion.div

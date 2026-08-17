@@ -3,10 +3,10 @@ import { motion, useInView } from 'framer-motion';
 import { HiShieldCheck, HiSparkles, HiGlobeAlt, HiUserGroup } from 'react-icons/hi';
 
 const features = [
-  { icon: HiShieldCheck, title: 'Verified Drivers', desc: 'Thoroughly checked and trained professional drivers' },
-  { icon: HiSparkles, title: 'Premium Cars', desc: 'Well-maintained fleet of clean and comfortable vehicles' },
-  { icon: HiGlobeAlt, title: 'Wide Coverage', desc: 'Local, airport and outstation services across the city' },
-  { icon: HiUserGroup, title: '24/7 Availability', desc: 'Round-the-clock booking support and customer care' },
+  { icon: HiShieldCheck, title: 'Verified Staff', desc: 'Trained and professional hospitality team at your service' },
+  { icon: HiSparkles, title: 'Premium Rooms', desc: 'Well-appointed rooms with modern amenities and elegant decor' },
+  { icon: HiGlobeAlt, title: 'Fine Dining', desc: 'Authentic Indian and international cuisine prepared by expert chefs' },
+  { icon: HiUserGroup, title: '24/7 Service', desc: 'Round-the-clock front desk and guest assistance available' },
 ];
 
 export default function AboutSection() {
@@ -25,36 +25,36 @@ export default function AboutSection() {
           >
             <span className="text-gold font-semibold text-sm tracking-[0.2em] uppercase">About Us</span>
             <h2 className="section-title mt-2">
-              Your Trusted <span className="text-gold">Cab Partner</span>
+              Welcome to <span className="text-gold">Palm Inn Resort</span>
             </h2>
             <div className="w-20 h-1 bg-gold rounded-full mb-6" />
             <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
-              We are a professional cab booking service dedicated to providing safe, comfortable 
-              and reliable transportation. Whether it's a local commute, airport transfer or 
-              an outstation journey, our fleet of well-maintained vehicles and trained drivers 
-              ensure a smooth ride every time.
+              A place where comfort, great food and warm hospitality come together. Whether 
+              you're travelling for business, celebrating a special occasion or enjoying a 
+              family getaway, we provide a comfortable and memorable experience.
             </p>
             <p className="text-gray-500 dark:text-gray-400 leading-relaxed mb-8">
-              With years of experience in the transportation industry, we have built a reputation 
-              for punctuality, professionalism and affordability. From daily commutes to long-distance 
-              trips, we cater to all your travel needs with care and precision.
+              With years of experience in hospitality, we have built a reputation for 
+              exceptional service, delicious cuisine and beautiful event spaces. From 
+              comfortable stays to memorable celebrations, we cater to all your needs 
+              with care and precision.
             </p>
             <div className="grid grid-cols-2 gap-4">
               <div className="text-center p-4 bg-sand/30 dark:bg-gray-800 rounded-xl">
-                <p className="font-heading text-3xl font-bold text-gold">2020</p>
+                <p className="font-heading text-3xl font-bold text-gold">2018</p>
                 <p className="text-xs text-gray-500 dark:text-gray-400">Established</p>
               </div>
               <div className="text-center p-4 bg-sand/30 dark:bg-gray-800 rounded-xl">
-                <p className="font-heading text-3xl font-bold text-gold">10K+</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">Happy Riders</p>
+                <p className="font-heading text-3xl font-bold text-gold">15K+</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Happy Guests</p>
               </div>
               <div className="text-center p-4 bg-sand/30 dark:bg-gray-800 rounded-xl">
                 <p className="font-heading text-3xl font-bold text-gold">50+</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">Cabs Available</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Rooms Available</p>
               </div>
               <div className="text-center p-4 bg-sand/30 dark:bg-gray-800 rounded-xl">
                 <p className="font-heading text-3xl font-bold text-gold">4.9</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">Customer Rating</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Guest Rating</p>
               </div>
             </div>
           </motion.div>
@@ -65,7 +65,7 @@ export default function AboutSection() {
             className="relative"
           >
             <div className="rounded-2xl overflow-hidden shadow-2xl">
-              <img src="https://images.unsplash.com/photo-1449965408869-ebd3fee76575?w=800&q=80" alt="Our Fleet" className="w-full h-[500px] object-cover" />
+              <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80" alt="Our Hotel" className="w-full h-[500px] object-cover" />
             </div>
             <div className="absolute -bottom-6 -left-6 bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6 max-w-[200px]">
               <p className="font-heading text-gold text-xl font-bold">4.9 ★</p>

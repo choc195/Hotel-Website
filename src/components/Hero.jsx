@@ -3,21 +3,21 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const slides = [
   {
-    url: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0afa?w=1920&q=80',
-    title: 'Your Cab Company',
-    subtitle: 'Reliable Rides · Every Time',
+    url: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&q=80',
+    title: 'Palm Inn Resort',
+    subtitle: 'Stay · Dine · Experience Excellence',
     gradient: 'from-amber-500/20 to-rose-500/20',
   },
   {
-    url: 'https://images.unsplash.com/photo-1449965408869-ebd3fee76575?w=1920&q=80',
-    title: 'Premium Taxi Service',
-    subtitle: 'Comfortable Journeys, Every Destination',
+    url: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80',
+    title: 'Fine Dining',
+    subtitle: 'Authentic Flavours, Unforgettable Meals',
     gradient: 'from-blue-500/20 to-cyan-500/20',
   },
   {
-    url: 'https://images.unsplash.com/photo-1532974297617-c0f05fe48bff?w=1920&q=80',
-    title: 'Safe & Comfortable',
-    subtitle: 'Professional Drivers at Your Service',
+    url: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1920&q=80',
+    title: 'Banquet & Events',
+    subtitle: 'Beautiful Venues for Your Special Moments',
     gradient: 'from-emerald-500/20 to-teal-500/20',
   },
 ];
@@ -206,7 +206,7 @@ export default function Hero({ onBookNow }) {
           className="inline-block mb-6 px-8 py-2.5 bg-white/10 backdrop-blur-md rounded-full border border-white/20 shadow-lg"
         >
           <span className="text-sm font-light tracking-[0.3em] uppercase text-white/90">
-            ✦ Your Trusted Cab Partner ✦
+            ✦ Stay. Dine. Experience Excellence ✦
           </span>
         </motion.div>
 
@@ -276,7 +276,7 @@ export default function Hero({ onBookNow }) {
             className="group relative px-10 py-4 bg-gold text-white font-semibold rounded-full shadow-2xl overflow-hidden"
           >
             <span className="relative z-10 flex items-center gap-2">
-              Book Now
+              Book Your Stay
               <motion.svg 
                 className="w-5 h-5"
                 animate={{ x: [0, 5, 0] }}
@@ -302,11 +302,11 @@ export default function Hero({ onBookNow }) {
               borderColor: '#FFD700'
             }}
             whileTap={{ scale: 0.95 }}
-            href="#rooms"
+            href="#amenities"
             className="group px-10 py-4 bg-white/10 backdrop-blur-md text-white font-semibold rounded-full border border-white/30 hover:bg-white/20 transition-all shadow-lg"
           >
             <span className="flex items-center gap-2">
-              Our Services
+              Explore Restaurant
               <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>

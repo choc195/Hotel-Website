@@ -3,33 +3,36 @@ import { motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
 import { cabCategories } from '../data/mockData';
 
-export default function BookingModal({ isOpen, onClose, defaultCab = '' }) {
+const roomTypes = [
+  { _id: 'deluxe', name: 'Deluxe Room', price: '₹2,499/Night' },
+  { _id: 'premium', name: 'Premium Room', price: '₹3,499/Night' },
+  { _id: 'executive', name: 'Executive Room', price: '₹4,999/Night' },
+  { _id: 'family', name: 'Family Suite', price: '₹6,999/Night' },
+];
+
+export default function BookingModal({ isOpen, onClose, defaultRoom = '' }) {
   const [step, setStep] = useState(1);
   const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({
-    cabType: '', pickup: '', drop: '', date: '', time: '',
-    passengers: 1, guestName: '', guestPhone: '', guestEmail: '',
+    roomType: '', checkIn: '', checkOut: '', guests: 1,
+    guestName: '', guestPhone: '', guestEmail: '', specialRequest: '',
   });
 
   const today = new Date().toISOString().split('T')[0];
 
   const resetForm = () => {
     setStep(1);
-    setForm({ cabType: defaultCab || '', pickup: '', drop: '', date: '', time: '', passengers: 1, guestName: '', guestPhone: '', guestEmail: '' });
+    setForm({ roomType: defaultRoom || '', checkIn: '', checkOut: '', guests: 1, guestName: '', guestPhone: '', guestEmail: '', specialRequest: '' });
   };
 
-  const handleOpen = () => {
-    resetForm();
-  };
-
-  const selectedCab = cabCategories.find(c => c._id === form.cabType);
+  const selectedRoom = roomTypes.find(r => r._id === form.roomType);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
     await new Promise(r => setTimeout(r, 800));
     setStep(2);
-    toast.success("Booking confirmed! We'll contact you shortly.");
+    toast.success("Reservation request submitted! We'll confirm shortly.");
     setSubmitting(false);
   };
 
@@ -56,7 +59,7 @@ export default function BookingModal({ isOpen, onClose, defaultCab = '' }) {
               <div className="p-6 md:p-8">
                 <div className="flex justify-between items-center mb-6">
                   <div>
-                    <h3 className="font-heading text-2xl text-olive dark:text-cream">Book Your Cab</h3>
+                    <h3 className="font-heading text-2xl text-olive dark:text-cream">Book Your Stay</h3>
                     <div className="flex gap-1 mt-2">
                       {[1, 2].map((s) => (
                         <div key={s} className={`h-1.5 w-8 rounded-full ${s <= step ? 'bg-gold' : 'bg-gray-200 dark:bg-gray-700'}`} />
@@ -70,48 +73,24 @@ export default function BookingModal({ isOpen, onClose, defaultCab = '' }) {
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Pickup Location</label>
-                        <input
-                          type="text"
-                          value={form.pickup}
-                          onChange={(e) => setForm({ ...form, pickup: e.target.value })}
-                          placeholder="e.g. Siwan Station"
-                          required
-                          className="w-full border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 focus:ring-2 focus:ring-gold focus:border-transparent outline-none bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Drop Location</label>
-                        <input
-                          type="text"
-                          value={form.drop}
-                          onChange={(e) => setForm({ ...form, drop: e.target.value })}
-                          placeholder="e.g. Patna Airport"
-                          required
-                          className="w-full border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 focus:ring-2 focus:ring-gold focus:border-transparent outline-none bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Date</label>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Check-in Date</label>
                         <input
                           type="date"
-                          value={form.date}
-                          onChange={(e) => setForm({ ...form, date: e.target.value })}
+                          value={form.checkIn}
+                          onChange={(e) => setForm({ ...form, checkIn: e.target.value })}
                           required
                           min={today}
                           className="w-full border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 focus:ring-2 focus:ring-gold focus:border-transparent outline-none bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Time</label>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Check-out Date</label>
                         <input
-                          type="time"
-                          value={form.time}
-                          onChange={(e) => setForm({ ...form, time: e.target.value })}
+                          type="date"
+                          value={form.checkOut}
+                          onChange={(e) => setForm({ ...form, checkOut: e.target.value })}
                           required
+                          min={form.checkIn || today}
                           className="w-full border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 focus:ring-2 focus:ring-gold focus:border-transparent outline-none bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                         />
                       </div>
@@ -119,27 +98,27 @@ export default function BookingModal({ isOpen, onClose, defaultCab = '' }) {
 
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Cab Type</label>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Room Type</label>
                         <select
-                          value={form.cabType}
-                          onChange={(e) => setForm({ ...form, cabType: e.target.value })}
+                          value={form.roomType}
+                          onChange={(e) => setForm({ ...form, roomType: e.target.value })}
                           required
                           className="w-full border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 focus:ring-2 focus:ring-gold focus:border-transparent outline-none bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                         >
-                          <option value="">Select a cab</option>
-                          {cabCategories.map((cat) => (
-                            <option key={cat._id} value={cat._id}>{cat.name} — ₹{cat.baseFare}/trip ({cat.maxPassengers} seats)</option>
+                          <option value="">Select a room</option>
+                          {roomTypes.map((room) => (
+                            <option key={room._id} value={room._id}>{room.name} — {room.price}</option>
                           ))}
                         </select>
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Passengers</label>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Guests</label>
                         <input
                           type="number"
                           min="1"
-                          max={selectedCab?.maxPassengers || 12}
-                          value={form.passengers}
-                          onChange={(e) => setForm({ ...form, passengers: Number(e.target.value) })}
+                          max="6"
+                          value={form.guests}
+                          onChange={(e) => setForm({ ...form, guests: Number(e.target.value) })}
                           className="w-full border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 focus:ring-2 focus:ring-gold focus:border-transparent outline-none bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                         />
                       </div>
@@ -180,20 +159,30 @@ export default function BookingModal({ isOpen, onClose, defaultCab = '' }) {
                       />
                     </div>
 
-                    {selectedCab && (
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Special Request</label>
+                      <textarea
+                        value={form.specialRequest}
+                        onChange={(e) => setForm({ ...form, specialRequest: e.target.value })}
+                        placeholder="Any special requirements..."
+                        rows={3}
+                        className="w-full border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 focus:ring-2 focus:ring-gold focus:border-transparent outline-none bg-white dark:bg-gray-800 text-gray-900 dark:text-white resize-none"
+                      />
+                    </div>
+
+                    {selectedRoom && (
                       <div className="bg-sand/30 dark:bg-gray-800 p-4 rounded-lg">
-                        <p className="text-sm text-gray-600 dark:text-gray-300">Cab: <strong>{selectedCab.name}</strong></p>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">Capacity: <strong>{selectedCab.maxPassengers} passengers</strong></p>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">Rate: <strong>₹{selectedCab.baseFare}</strong> base fare</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Room: <strong>{selectedRoom.name}</strong></p>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Rate: <strong>{selectedRoom.price}</strong></p>
                       </div>
                     )}
 
                     <button
                       type="submit"
-                      disabled={submitting || !form.cabType || !form.pickup || !form.drop || !form.date || !form.time || !form.guestName || !form.guestEmail || !form.guestPhone}
+                      disabled={submitting || !form.roomType || !form.checkIn || !form.checkOut || !form.guestName || !form.guestEmail || !form.guestPhone}
                       className="w-full bg-gold text-white py-3 rounded-lg font-semibold hover:bg-gold-dark transition-colors disabled:opacity-50"
                     >
-                      {submitting ? 'Processing...' : 'Confirm Booking'}
+                      {submitting ? 'Processing...' : 'Check Availability'}
                     </button>
                   </form>
                 )}
@@ -208,18 +197,16 @@ export default function BookingModal({ isOpen, onClose, defaultCab = '' }) {
                     >
                       <span className="text-4xl text-green-600">✓</span>
                     </motion.div>
-                    <h3 className="font-heading text-2xl text-olive dark:text-cream">Booking Confirmed!</h3>
+                    <h3 className="font-heading text-2xl text-olive dark:text-cream">Reservation Requested!</h3>
                     <div className="bg-sand/30 dark:bg-gray-800 p-4 rounded-lg text-left space-y-1 text-sm">
-                      <p><strong>Cab:</strong> {selectedCab?.name || 'N/A'}</p>
-                      <p><strong>Pickup:</strong> {form.pickup}</p>
-                      <p><strong>Drop:</strong> {form.drop}</p>
-                      <p><strong>Date:</strong> {form.date}</p>
-                      <p><strong>Time:</strong> {form.time}</p>
-                      <p><strong>Passengers:</strong> {form.passengers}</p>
+                      <p><strong>Room:</strong> {selectedRoom?.name || 'N/A'}</p>
+                      <p><strong>Check-in:</strong> {form.checkIn}</p>
+                      <p><strong>Check-out:</strong> {form.checkOut}</p>
+                      <p><strong>Guests:</strong> {form.guests}</p>
                       <p><strong>Name:</strong> {form.guestName}</p>
                       <p><strong>Email:</strong> {form.guestEmail}</p>
                     </div>
-                    <p className="text-gray-500 dark:text-gray-400 text-sm">We'll contact you shortly to confirm your ride details.</p>
+                    <p className="text-gray-500 dark:text-gray-400 text-sm">We'll contact you shortly to confirm your reservation.</p>
                     <button
                       onClick={() => { onClose(); resetForm(); }}
                       className="bg-gold text-white px-8 py-2.5 rounded-lg font-semibold hover:bg-gold-dark transition-colors"

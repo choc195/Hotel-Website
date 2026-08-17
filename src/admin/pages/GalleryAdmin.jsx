@@ -7,14 +7,14 @@ import { galleryAdmin as initialGallery } from '../../data/mockData';
 export default function GalleryAdmin() {
   const [gallery, setGallery] = useState(initialGallery);
   const [showModal, setShowModal] = useState(false);
-  const [form, setForm] = useState({ url: '', title: '', category: 'Fleet' });
+  const [form, setForm] = useState({ url: '', title: '', category: 'Hotel' });
 
   const handleAdd = () => {
     if (!form.url || !form.title) { toast.error('URL and title required'); return; }
     setGallery(prev => [{ _id: 'ga' + Date.now(), ...form }, ...prev]);
     toast.success('Image added');
     setShowModal(false);
-    setForm({ url: '', title: '', category: 'Fleet' });
+    setForm({ url: '', title: '', category: 'Hotel' });
   };
 
   const handleDelete = (id) => {
@@ -74,9 +74,12 @@ export default function GalleryAdmin() {
                 <div>
                   <label className="block text-xs font-medium text-gray-600 mb-1">Category</label>
                   <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-gold outline-none bg-white">
-                    <option value="Fleet">Fleet</option>
-                    <option value="Service">Service</option>
-                    <option value="Interior">Interior</option>
+                    <option value="Hotel">Hotel</option>
+                    <option value="Rooms">Rooms</option>
+                    <option value="Restaurant">Restaurant</option>
+                    <option value="Events">Events</option>
+                    <option value="Amenities">Amenities</option>
+                    <option value="Staff">Staff</option>
                   </select>
                 </div>
                 {form.url && (

@@ -7,9 +7,9 @@ import { useTheme } from '../context/ThemeContext';
 const links = [
   { label: 'Home', href: '#hero', icon: HiHome },
   { label: 'About', href: '#about', icon: HiOutlineInformationCircle },
-  { label: 'Services', href: '#amenities', icon: HiSparkles },
-  { label: 'Fleet', href: '#rooms', icon: HiBuildingStorefront },
+  { label: 'Rooms', href: '#rooms', icon: HiBuildingStorefront },
   { label: 'Gallery', href: '#gallery', icon: HiPhotograph },
+  { label: 'Services', href: '#amenities', icon: HiSparkles },
   { label: 'Testimonials', href: '#testimonials', icon: HiChat },
   { label: 'Contact', href: '#contact', icon: HiPhone },
 ];
@@ -58,11 +58,11 @@ export default function Navbar() {
             className="group flex items-center gap-3 font-heading text-xl text-olive dark:text-gold font-bold tracking-wide hover:opacity-80 transition-all duration-300"
           >
             <span className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-gold to-amber-500 text-white flex items-center justify-center text-sm font-bold shadow-lg shadow-gold/20 group-hover:scale-105 transition-transform duration-300">
-              YC
+              PI
               <span className="absolute inset-0 rounded-xl bg-white/20 animate-pulse"></span>
             </span>
            <span className="text-sm sm:text-base md:text-xl whitespace-nowrap font-sans tracking-wide uppercase">
-  Your Cab Company
+  Palm Inn Resort
 </span>
           </Link>
 

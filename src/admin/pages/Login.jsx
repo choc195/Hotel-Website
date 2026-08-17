@@ -12,7 +12,7 @@ export default function Login() {
     e.preventDefault();
     setLoading(true);
     setTimeout(() => {
-      const mockUser = { name: 'Admin', role: 'owner', email: email || 'admin@yourcabco.com' };
+      const mockUser = { name: 'Admin', role: 'owner', email: email || 'admin@palminn.com' };
       localStorage.setItem('adminUser', JSON.stringify(mockUser));
       toast.success('Welcome back!');
       navigate('/admin');
@@ -29,9 +29,9 @@ export default function Login() {
       <form onSubmit={handleSubmit} className="relative bg-white/95 backdrop-blur-xl p-8 md:p-10 rounded-3xl shadow-2xl border border-gray-100 w-full max-w-sm mx-4">
         <div className="text-center mb-8">
           <div className="w-16 h-16 mx-auto bg-gradient-to-br from-gold to-amber-500 rounded-2xl flex items-center justify-center shadow-lg shadow-gold/20 mb-4">
-            <span className="text-white font-heading font-bold text-2xl">YC</span>
+            <span className="text-white font-heading font-bold text-2xl">PI</span>
           </div>
-          <h1 className="font-heading text-2xl font-bold text-olive">Your Cab Company</h1>
+          <h1 className="font-heading text-2xl font-bold text-olive">Palm Inn Resort</h1>
           <p className="text-gray-400 text-sm mt-1">Sign in to admin panel</p>
         </div>
 
@@ -42,7 +42,7 @@ export default function Login() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@yourcabco.com"
+              placeholder="admin@palminn.com"
               className="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-gold/30 focus:border-gold outline-none bg-gray-50/50 text-sm"
               required
             />
@@ -71,8 +71,8 @@ export default function Login() {
           <summary className="text-xs text-gray-300 hover:text-gray-400 cursor-pointer text-center">Demo accounts</summary>
           <div className="mt-2 text-[10px] text-gray-400 text-left space-y-0.5 bg-gray-50 rounded-lg p-2">
             <p>Any email / any password works (demo mode)</p>
-            <p>admin@yourcabco.com / admin123</p>
-            <p>manager@yourcabco.com / manager123</p>
+            <p>admin@palminn.com / admin123</p>
+            <p>manager@palminn.com / manager123</p>
           </div>
         </details>
 

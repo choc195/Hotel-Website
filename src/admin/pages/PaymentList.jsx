@@ -10,6 +10,14 @@ const statusColors = {
   refunded: 'bg-purple-100 text-purple-700',
 };
 
+const typeColors = {
+  room: 'bg-blue-50 text-blue-700',
+  restaurant: 'bg-orange-50 text-orange-700',
+  spa: 'bg-purple-50 text-purple-700',
+  banquet: 'bg-amber-50 text-amber-700',
+  laundry: 'bg-teal-50 text-teal-700',
+};
+
 function PaymentDetailModal({ payment, onClose }) {
   if (!payment) return null;
   return (
@@ -25,6 +33,9 @@ function PaymentDetailModal({ payment, onClose }) {
               <div className="flex justify-between"><span className="text-gray-500">Invoice</span><span className="font-semibold font-mono">{payment.invoiceNumber || '—'}</span></div>
               <div className="flex justify-between"><span className="text-gray-500">Transaction ID</span><span className="font-semibold font-mono text-xs">{payment.transactionId || '—'}</span></div>
               <div className="flex justify-between"><span className="text-gray-500">Amount</span><span className="font-semibold text-gold text-lg">₹{payment.amount?.toLocaleString()}</span></div>
+              <div className="flex justify-between"><span className="text-gray-500">Type</span>
+                <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${typeColors[payment.type] || ''}`}>{payment.type || '—'}</span>
+              </div>
               <div className="flex justify-between"><span className="text-gray-500">Method</span>
                 <span className="font-semibold capitalize flex items-center gap-1">
                   {payment.method === 'cash' ? <HiCash className="text-green-500" /> : <HiCreditCard className="text-blue-500" />}
@@ -34,9 +45,9 @@ function PaymentDetailModal({ payment, onClose }) {
               <div className="flex justify-between"><span className="text-gray-500">Status</span>
                 <span className={`font-semibold ${statusColors[payment.status] || 'text-gray-600'}`}>{payment.status}</span>
               </div>
-              <div className="flex justify-between"><span className="text-gray-500">Customer</span><span>{payment.customerName || '—'}</span></div>
+              <div className="flex justify-between"><span className="text-gray-500">Guest</span><span>{payment.guestName || '—'}</span></div>
               <div className="flex justify-between"><span className="text-gray-500">Paid At</span><span>{payment.paidAt ? new Date(payment.paidAt).toLocaleDateString('en-IN') : '—'}</span></div>
-              <div className="flex justify-between"><span className="text-gray-500">Booking</span><span className="font-mono text-xs">{payment.booking}</span></div>
+              <div className="flex justify-between"><span className="text-gray-500">Booking</span><span className="font-mono text-xs">{payment.reservation || '—'}</span></div>
             </div>
           </div>
           <button onClick={onClose} className="w-full mt-4 bg-gray-100 text-gray-600 py-2.5 rounded-xl font-medium hover:bg-gray-200 transition-colors">Close</button>
@@ -48,16 +59,17 @@ function PaymentDetailModal({ payment, onClose }) {
 
 export default function PaymentList() {
   const [paymentsList] = useState(initialPayments);
-  const [filter, setFilter] = useState({ method: '', status: '' });
+  const [filter, setFilter] = useState({ method: '', status: '', type: '' });
   const [search, setSearch] = useState('');
   const [selectedPayment, setSelectedPayment] = useState(null);
 
   const filtered = paymentsList.filter((p) => {
     if (filter.method && p.method !== filter.method) return false;
     if (filter.status && p.status !== filter.status) return false;
+    if (filter.type && p.type !== filter.type) return false;
     if (search) {
       const q = search.toLowerCase();
-      if (!(p.customerName || '').toLowerCase().includes(q) && !(p.invoiceNumber || '').toLowerCase().includes(q) && !(p.transactionId || '').toLowerCase().includes(q)) return false;
+      if (!(p.guestName || '').toLowerCase().includes(q) && !(p.invoiceNumber || '').toLowerCase().includes(q) && !(p.transactionId || '').toLowerCase().includes(q)) return false;
     }
     return true;
   });
@@ -95,8 +107,16 @@ export default function PaymentList() {
         <HiFilter className="text-gray-400" size={16} />
         <div className="relative flex-1 min-w-[200px] max-w-xs">
           <HiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={14} />
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search customer, invoice, txn..." className="w-full border border-gray-200 rounded-lg pl-8 pr-3 py-2 text-sm outline-none focus:ring-2 focus:ring-gold/30" />
+          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search guest, invoice, txn..." className="w-full border border-gray-200 rounded-lg pl-8 pr-3 py-2 text-sm outline-none focus:ring-2 focus:ring-gold/30" />
         </div>
+        <select value={filter.type} onChange={(e) => setFilter({ ...filter, type: e.target.value })} className="border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-gold/30 bg-gray-50">
+          <option value="">All Types</option>
+          <option value="room">Room</option>
+          <option value="restaurant">Restaurant</option>
+          <option value="spa">Spa</option>
+          <option value="banquet">Banquet</option>
+          <option value="laundry">Laundry</option>
+        </select>
         <select value={filter.method} onChange={(e) => setFilter({ ...filter, method: e.target.value })} className="border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-gold/30 bg-gray-50">
           <option value="">All Methods</option>
           <option value="cash">Cash</option>
@@ -120,8 +140,9 @@ export default function PaymentList() {
             <thead className="bg-gray-50">
               <tr>
                 <th className="text-left p-4 text-xs text-gray-400 font-medium uppercase tracking-wider">Invoice</th>
-                <th className="text-left p-4 text-xs text-gray-400 font-medium uppercase tracking-wider">Customer</th>
+                <th className="text-left p-4 text-xs text-gray-400 font-medium uppercase tracking-wider">Guest</th>
                 <th className="text-left p-4 text-xs text-gray-400 font-medium uppercase tracking-wider">Amount</th>
+                <th className="text-left p-4 text-xs text-gray-400 font-medium uppercase tracking-wider">Type</th>
                 <th className="text-left p-4 text-xs text-gray-400 font-medium uppercase tracking-wider">Method</th>
                 <th className="text-left p-4 text-xs text-gray-400 font-medium uppercase tracking-wider">Status</th>
                 <th className="text-left p-4 text-xs text-gray-400 font-medium uppercase tracking-wider">Date</th>
@@ -133,9 +154,12 @@ export default function PaymentList() {
                 <tr key={p._id} className="border-t border-gray-50 hover:bg-gray-50/50 transition-colors">
                   <td className="p-4 font-mono text-xs font-medium text-gray-700">{p.invoiceNumber || '—'}</td>
                   <td className="p-4">
-                    <p className="text-sm font-medium text-gray-800">{p.customerName || '—'}</p>
+                    <p className="text-sm font-medium text-gray-800">{p.guestName || '—'}</p>
                   </td>
                   <td className="p-4 font-semibold text-gray-700">₹{p.amount?.toLocaleString()}</td>
+                  <td className="p-4">
+                    <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${typeColors[p.type] || ''}`}>{p.type || '—'}</span>
+                  </td>
                   <td className="p-4">
                     <span className={`text-xs px-2 py-0.5 rounded-full font-medium inline-flex items-center gap-1 ${p.method === 'cash' ? 'bg-green-50 text-green-700' : 'bg-blue-50 text-blue-700'}`}>
                       {p.method === 'cash' ? <HiCash size={12} /> : <HiCreditCard size={12} />}

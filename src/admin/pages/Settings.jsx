@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import toast from 'react-hot-toast';
-import { HiSave, HiOfficeBuilding, HiPhone, HiCurrencyDollar, HiClock } from 'react-icons/hi';
+import { HiSave, HiOfficeBuilding, HiClock, HiCurrencyDollar } from 'react-icons/hi';
 import { mockSettings as initialSettings } from '../../data/mockData';
 
 export default function Settings() {
@@ -38,15 +38,15 @@ export default function Settings() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="font-heading text-2xl font-bold text-gray-800">Settings</h1>
-          <p className="text-sm text-gray-400 mt-1">Manage your company settings</p>
+          <p className="text-sm text-gray-400 mt-1">Manage your hotel settings</p>
         </div>
         <button onClick={handleSave} disabled={saving} className="flex items-center gap-1.5 bg-olive text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-olive-dark disabled:opacity-50 transition-colors shadow-lg shadow-olive/10">
           <HiSave /> {saving ? 'Saving...' : 'Save Settings'}
         </button>
       </div>
 
-      <Section title="Company Information" icon={HiOfficeBuilding}>
-        <Field label="Company Name" value={settings.companyName} onChange={(v) => update('companyName', v)} />
+      <Section title="Hotel Information" icon={HiOfficeBuilding}>
+        <Field label="Hotel Name" value={settings.companyName} onChange={(v) => update('companyName', v)} />
         <Field label="Tagline" value={settings.tagline} onChange={(v) => update('tagline', v)} />
         <Field label="Phone" value={settings.phone} onChange={(v) => update('phone', v)} />
         <Field label="Email" value={settings.email} onChange={(v) => update('email', v)} />
@@ -58,19 +58,18 @@ export default function Settings() {
         <Field label="Currency" value={settings.currency} onChange={(v) => update('currency', v)} />
       </Section>
 
-      <Section title="Pricing Settings" icon={HiCurrencyDollar}>
-        <Field label="Base Fare per KM (₹)" value={settings.baseFarePerKm} onChange={(v) => update('baseFarePerKm', v)} type="number" />
-        <Field label="Minimum Fare (₹)" value={settings.minimumFare} onChange={(v) => update('minimumFare', v)} type="number" />
-        <Field label="Cancellation Fee (₹)" value={settings.cancellationFee} onChange={(v) => update('cancellationFee', v)} type="number" />
-        <Field label="Waiting Charge (₹/min)" value={settings.waitingCharge} onChange={(v) => update('waitingCharge', v)} type="number" />
-        <Field label="Tax Rate (%)" value={settings.taxRate} onChange={(v) => update('taxRate', v)} type="number" />
-        <Field label="Booking Advance (%)" value={settings.bookingAdvancePercentage} onChange={(v) => update('bookingAdvancePercentage', v)} type="number" />
+      <Section title="Check-in / Check-out" icon={HiClock}>
+        <Field label="Check-in Time" value={settings.checkInTime || '14:00'} onChange={(v) => update('checkInTime', v)} />
+        <Field label="Check-out Time" value={settings.checkOutTime || '12:00'} onChange={(v) => update('checkOutTime', v)} />
+        <Field label="Early Check-in Fee (₹)" value={settings.earlyCheckInFee || 0} onChange={(v) => update('earlyCheckInFee', v)} type="number" />
+        <Field label="Late Check-out Fee (₹)" value={settings.lateCheckOutFee || 0} onChange={(v) => update('lateCheckOutFee', v)} type="number" />
       </Section>
 
-      <Section title="Night Charges" icon={HiClock}>
-        <Field label="Night Charge Multiplier" value={settings.nightChargeMultiplier} onChange={(v) => update('nightChargeMultiplier', v)} type="number" />
-        <Field label="Night Charge From" value={settings.nightChargeFrom} onChange={(v) => update('nightChargeFrom', v)} />
-        <Field label="Night Charge Till" value={settings.nightChargeTill} onChange={(v) => update('nightChargeTill', v)} />
+      <Section title="Policies" icon={HiCurrencyDollar}>
+        <Field label="Tax Rate (%)" value={settings.taxRate} onChange={(v) => update('taxRate', v)} type="number" />
+        <Field label="Cancellation Hours" value={settings.cancellationHours || 24} onChange={(v) => update('cancellationHours', v)} type="number" />
+        <Field label="Cancellation Fee (%)" value={settings.cancellationFeePercentage || 0} onChange={(v) => update('cancellationFeePercentage', v)} type="number" />
+        <Field label="Max Occupancy per Room" value={settings.maxOccupancy || 4} onChange={(v) => update('maxOccupancy', v)} type="number" />
       </Section>
     </div>
   );

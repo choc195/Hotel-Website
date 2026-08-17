@@ -53,9 +53,9 @@ const getAmenityIcon = (amenity) => {
 };
 
 const fallbackImages = [
-  { url: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0afa?w=800&q=80', caption: 'Sedan Cab' },
-  { url: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800&q=80', caption: 'Compact Ride' },
-  { url: 'https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800&q=80', caption: 'City Commute' },
+  { url: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80', caption: 'Deluxe Room' },
+  { url: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80', caption: 'Premium Room' },
+  { url: 'https://images.unsplash.com/photo-1590490360182-c33d82dc037e?w=800&q=80', caption: 'Executive Room' },
 ];
 
 function Lightbox({ images, currentIndex, onClose, onPrev, onNext }) {
@@ -142,7 +142,7 @@ function Lightbox({ images, currentIndex, onClose, onPrev, onNext }) {
   );
 }
 
-function CategoryCard({ cat, index, isInView, onBookCab, openLightbox }) {
+function CategoryCard({ cat, index, isInView, onBookRoom, openLightbox }) {
   const images = cat._images || fallbackImages;
   const cover = images[0];
   const [isLiked, setIsLiked] = useState(false);
@@ -170,7 +170,7 @@ function CategoryCard({ cat, index, isInView, onBookCab, openLightbox }) {
               <div className="bg-white/20 backdrop-blur-sm rounded-full px-6 py-3 border border-white/30">
                 <span className="text-white font-medium flex items-center gap-2">
                   <HiPhotograph className="text-gold" />
-                  View Gallery
+                  View Photos
                 </span>
               </div>
             </div>
@@ -188,7 +188,7 @@ function CategoryCard({ cat, index, isInView, onBookCab, openLightbox }) {
 
         <div className="absolute bottom-4 right-4 bg-white/95 backdrop-blur-sm rounded-xl px-4 py-2 shadow-lg dark:bg-gray-800/95">
           <span className="text-gold font-bold text-lg">₹{cat.baseFare}</span>
-          <span className="text-gray-400 text-xs font-light"> /trip</span>
+          <span className="text-gray-400 text-xs font-light"> /Night</span>
         </div>
       </div>
 
@@ -231,11 +231,11 @@ function CategoryCard({ cat, index, isInView, onBookCab, openLightbox }) {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            onClick={() => onBookCab?.(cat._id)}
+            onClick={() => onBookRoom?.(cat._id)}
             className="flex-1 py-3 bg-gradient-to-r from-gold to-amber-500 text-white font-semibold rounded-xl shadow-lg shadow-gold/20 hover:shadow-gold/40 transition-all flex items-center justify-center gap-2"
           >
             <HiCalendar />
-            Book Now
+            View Room
           </motion.button>
           
           <motion.button
@@ -254,7 +254,7 @@ function CategoryCard({ cat, index, isInView, onBookCab, openLightbox }) {
   );
 }
 
-export default function RoomGallery({ onBookCab }) {
+export default function RoomGallery({ onBookRoom }) {
   const [lightbox, setLightbox] = useState(null);
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const ref = useRef(null);
@@ -263,9 +263,9 @@ export default function RoomGallery({ onBookCab }) {
   const categories = cabCategories.filter(c => c.isActive !== false).map(cat => ({
     ...cat,
     _images: [
-      { url: cat.image, caption: `${cat.name} Cab` },
-      { url: `https://images.unsplash.com/photo-${cat._id === 'cat1' ? '1503376780353-7e6692767b70' : cat._id === 'cat2' ? '1533473359331-0135ef1b58bf' : cat._id === 'cat3' ? '1544636331-e26879cd4d9b' : '1469854523086-cc02fe5d8800'}?w=800&q=80`, caption: `${cat.name} Interior` },
-      { url: `https://images.unsplash.com/photo-${cat._id === 'cat1' ? '1494976388531-d1058494cdd8' : cat._id === 'cat2' ? '1502877338535-766e1452684a' : cat._id === 'cat3' ? '1519641471654-76ce0107ad1b' : '1570125909232-eb263c188f7e'}?w=800&q=80`, caption: `${cat.name} on Road` },
+      { url: cat.image, caption: `${cat.name}` },
+      { url: `https://images.unsplash.com/photo-${cat._id === 'cat1' ? '1618773928121-c32242e63f39' : cat._id === 'cat2' ? '1590490360182-c33d82dc037e' : cat._id === 'cat3' ? '1582719478250-c89cae4dc85b' : '1582719508461-905c673771fd'}?w=800&q=80`, caption: `${cat.name} View` },
+      { url: `https://images.unsplash.com/photo-${cat._id === 'cat1' ? '1584132967193-f1137507edca' : cat._id === 'cat2' ? '1611892440504-42a792e24d32' : cat._id === 'cat3' ? '1596394516093-501ba68a0ba6' : '1540518614846-7eded433c457'}?w=800&q=80`, caption: `${cat.name} Amenities` },
     ],
   }));
 
@@ -275,7 +275,7 @@ export default function RoomGallery({ onBookCab }) {
   };
 
   return (
-    <section id="fleet" className="relative py-24 px-4 overflow-hidden bg-gradient-to-b from-sand/10 via-white to-white dark:from-gray-950 dark:via-gray-900 dark:to-gray-950">
+    <section id="rooms" className="relative py-24 px-4 overflow-hidden bg-gradient-to-b from-sand/10 via-white to-white dark:from-gray-950 dark:via-gray-900 dark:to-gray-950">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl" />
@@ -296,7 +296,7 @@ export default function RoomGallery({ onBookCab }) {
           >
             <HiStar className="text-gold text-sm" />
               <span className="text-xs font-medium text-gold-dark tracking-wider uppercase">
-              Our Fleet
+              Our Rooms
             </span>
           </motion.div>
 
@@ -307,7 +307,7 @@ export default function RoomGallery({ onBookCab }) {
             className="font-heading text-4xl md:text-5xl font-bold text-olive mb-4 dark:text-cream"
           >
             <span className="bg-gradient-to-r from-olive to-gold bg-clip-text text-transparent">
-              Choose Your Ride
+              Choose Your Room
             </span>
           </motion.h2>
 
@@ -324,7 +324,7 @@ export default function RoomGallery({ onBookCab }) {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-gray-500 text-lg max-w-2xl mx-auto dark:text-gray-400"
           >
-            Choose from our range of comfortable and well-maintained vehicles for your journey
+            Choose from our range of elegant and well-appointed rooms for a comfortable stay
           </motion.p>
         </motion.div>
 
@@ -335,7 +335,7 @@ export default function RoomGallery({ onBookCab }) {
               cat={cat}
               index={i}
               isInView={isInView}
-              onBookCab={onBookCab}
+              onBookRoom={onBookRoom}
               openLightbox={openLightbox}
             />
           ))}
@@ -348,10 +348,10 @@ export default function RoomGallery({ onBookCab }) {
           className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6"
         >
           {[
-            { label: 'Vehicle Types', value: '4' },
-            { label: 'Customer Rating', value: '4.8' },
-            { label: 'Happy Riders', value: '10K+' },
-            { label: 'Cities Covered', value: '15' },
+            { label: 'Room Types', value: '4' },
+            { label: 'Guest Rating', value: '4.8' },
+            { label: 'Happy Guests', value: '15K+' },
+            { label: 'Amenities', value: '20+' },
           ].map((stat, i) => (
             <motion.div
               key={i}

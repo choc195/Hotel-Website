@@ -19,12 +19,12 @@ export default function Footer() {
           <div className="lg:col-span-1">
             <div className="mb-4">
               <h3 className="font-heading text-2xl font-bold bg-gradient-to-r from-gold to-amber-400 bg-clip-text text-transparent">
-                Your Cab Company
+                Palm Inn Resort
               </h3>
               <div className="w-12 h-0.5 bg-gold/50 mt-2" />
             </div>
             <p className="text-white/70 text-sm leading-relaxed mb-4">
-              {c.aboutText?.slice(0, 120) + '...' || 'Professional cab services for all your local, airport and outstation travel needs. Safe, comfortable and on-time, every ride.'}
+              {c.aboutText?.slice(0, 120) + '...' || 'Premium hospitality with comfortable stays, exceptional dining and warm service for every guest.'}
             </p>
             <div className="flex gap-3">
               <a 
@@ -73,8 +73,9 @@ export default function Footer() {
             <ul className="space-y-3">
               {[
                 { href: '#hero', label: 'Home' },
-                { href: '#fleet', label: 'Our Fleet' },
-                { href: '#amenities', label: 'Services' },
+                { href: '#rooms', label: 'Our Rooms' },
+                { href: '#amenities', label: 'Restaurant' },
+                { href: '#gallery', label: 'Gallery' },
                 { href: '#testimonials', label: 'Testimonials' },
                 { href: '#contact', label: 'Contact Us' },
               ].map((link, index) => (
@@ -122,7 +123,7 @@ export default function Footer() {
               Stay Connected
             </h4>
             <p className="text-white/70 text-sm mb-4">
-              Subscribe for exclusive ride offers and updates.
+              Subscribe for exclusive offers and updates.
             </p>
             <form 
               onSubmit={(e) => {
@@ -148,7 +149,7 @@ export default function Footer() {
             <div className="mt-4 pt-4 border-t border-white/10">
               <div className="flex items-center gap-2 text-white/50 text-xs">
                 <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                <span>{c.workingHours || '24/7 Available for bookings'}</span>
+                <span>{c.workingHours || '24/7 Available for enquiries'}</span>
               </div>
             </div>
           </div>
@@ -156,7 +157,7 @@ export default function Footer() {
 
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-white/40 text-sm">
-            &copy; {currentYear} Your Cab Company. All rights reserved.
+            &copy; {currentYear} Palm Inn Resort & Restaurant. All rights reserved.
           </p>
           <div className="flex gap-6 text-white/40 text-xs">
             <a href="#" className="hover:text-gold transition-colors">Privacy Policy</a>

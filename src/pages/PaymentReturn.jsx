@@ -28,7 +28,7 @@ export default function PaymentReturn() {
               </motion.span>
             </div>
             <h2 className="font-heading text-2xl font-bold text-olive dark:text-cream mb-2">Booking Confirmed!</h2>
-            <p className="text-gray-500 dark:text-gray-400 mb-2">Your cab booking has been confirmed successfully.</p>
+            <p className="text-gray-500 dark:text-gray-400 mb-2">Your reservation has been confirmed successfully.</p>
             <p className="text-sm text-gray-400 mb-6">Order ID: {orderId}</p>
             <div className="bg-sand/20 dark:bg-gray-800 rounded-xl p-4 text-left text-sm space-y-1.5 my-6">
               <p><span className="text-gray-400">Status:</span> <span className="text-green-600 font-semibold">Confirmed</span></p>
