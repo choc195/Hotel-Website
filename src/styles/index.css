@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-body text-gray-800 bg-cream;
+    font-weight: 400;
+  }
+  .dark body,
+  .dark {
+    @apply text-gray-200 bg-gray-900;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+    font-weight: 700;
+  }
+  button, .btn {
+    @apply font-body;
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  .cursor-trail {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    border: 2px solid rgba(212, 175, 55, 0.5);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease;
+    backdrop-filter: blur(1px);
+  }
+  .section-title {
+    @apply font-heading text-4xl md:text-5xl font-bold text-olive mb-4;
+  }
+  .dark .section-title {
+    @apply text-gold;
+  }
+  .section-subtitle {
+    @apply text-gray-500 text-lg max-w-2xl mx-auto mb-12;
+  }
+  .dark .section-subtitle {
+    @apply text-gray-400;
+  }
+}
